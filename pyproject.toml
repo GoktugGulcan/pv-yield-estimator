@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pvyield"
+version = "0.1.0"
+description = "Monthly and annual PV production estimates from PVGIS, with payback calculation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Goktug Gulcan" }]
+keywords = ["solar", "photovoltaic", "pvgis", "energy yield", "streamlit"]
+dependencies = ["requests>=2.31"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.36", "pandas>=2"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+pvyield = "pvyield.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not network'"
+markers = ["network: calls the real PVGIS API"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
